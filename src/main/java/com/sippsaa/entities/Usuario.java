@@ -1,0 +1,42 @@
+package com.sippsaa.entities;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Table(name = "Usuario")
+@Data
+public class Usuario {
+	
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long idUsuario;
+
+	@Column(name = "nombre", nullable = false, length = 45)
+	private String nombre;
+	
+	@Column(name = "apellido", nullable = false, length = 45)
+	private String apellido;
+	
+	@Column(name = "usuario", nullable = false, length = 45, unique = true)
+	private String usuario;
+	
+	@Column(name = "password", nullable = false, length = 45)
+	private String password;
+	
+	@Column(name = "tipo", nullable = false, length = 45)
+	private String tipo;
+	
+	@Column(name = "departamento", nullable = false)
+	private Integer departamento;
+	
+	@Column(name = "direccion", nullable = false)
+	private Integer direccion;
+	
+	
+}
