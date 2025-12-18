@@ -37,6 +37,9 @@ public class Usuario {
 	
 	@Column(name = "direccion", nullable = false)
 	private Integer direccion;
-	
+
+    @ManyToOne
+    @Column(name = "id_rol", nullable = true)
+    private Long idRol;
 	
 }

@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "Persona")
+@Table(name = "persona")
 @Data
 public class Persona {
 
