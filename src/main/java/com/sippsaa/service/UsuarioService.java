@@ -20,7 +20,7 @@ public class UsuarioService {
 	
 	//Crear usuario
 	public Usuario crearUsuario(Usuario nuevoUsuario) {
-		if (usuarioRepository.findByUsername(nuevoUsuario.getUsuario()).isPresent()){
+		if (usuarioRepository.findByUsuario(nuevoUsuario.getUsuario()).isPresent()){
 			throw new IllegalArgumentException("El nombre de usuario ya esta en uso.");
 		}
 		
