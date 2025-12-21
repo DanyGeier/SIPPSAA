@@ -31,8 +31,8 @@ public class SecurityConfig {
 	@Bean
 	public DaoAuthenticationProvider authenticationProvider() {
 		DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-		authProvider.setUserDetailsService(userDetailsService); //Usa DetalesUsuarioService
-		authProvider.setPasswordEncoder(passwordEncoder()); //Usa BCrypt
+		authProvider.setUserDetailsService(userDetailsService);
+		authProvider.setPasswordEncoder(passwordEncoder()); 
 		return authProvider;
 	}
 	
@@ -45,10 +45,12 @@ public class SecurityConfig {
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http.csrf(csrf -> csrf.disable())  //Deshabilitamos CSRF para probar con Postman
 			.authorizeHttpRequests(auth -> auth
-					.requestMatchers("/api/auth/**").permitAll() // El login es público
+					.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+					.requestMatchers("/api/auth/**").permitAll() 
 					.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/usuarios/**").hasAuthority("ROLE_ADMIN")
-					.anyRequest().authenticated() //Solo requiere estar logueado
+					.anyRequest().authenticated() 
 					)
+		.sessionManagement(session -> session.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
 		.httpBasic(org.springframework.security.config.Customizer.withDefaults());
 		return http.build();
 	}
