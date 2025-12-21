@@ -46,8 +46,10 @@ public class SecurityConfig {
 		http.csrf(csrf -> csrf.disable())  //Deshabilitamos CSRF para probar con Postman
 			.authorizeHttpRequests(auth -> auth
 					.requestMatchers("/api/auth/**").permitAll() // El login es público
+					.requestMatchers(org.springframework.http.HttpMethod.POST, "/api/usuarios/**").hasAuthority("ROLE_ADMIN")
 					.anyRequest().authenticated() //Solo requiere estar logueado
-					);
+					)
+		.httpBasic(org.springframework.security.config.Customizer.withDefaults());
 		return http.build();
 	}
 	
