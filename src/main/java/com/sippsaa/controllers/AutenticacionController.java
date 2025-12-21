@@ -1,7 +1,5 @@
 package com.sippsaa.controllers;
 
-import java.util.Map;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -12,6 +10,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sippsaa.dtos.LoginRequest;
+import com.sippsaa.dtos.LoginResponse;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AutenticacionController {
@@ -20,16 +21,16 @@ public class AutenticacionController {
 	private AuthenticationManager authenticationManager;
 	
 	@PostMapping("/login")
-	public ResponseEntity<?> login(@RequestBody Map<String, String> loginRequest) {
+	public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
 		try {
 			Authentication authentication = authenticationManager.authenticate(
 					new UsernamePasswordAuthenticationToken(
-						loginRequest.get("usuario"),
-						loginRequest.get("password")
+						loginRequest.usuario(),
+						loginRequest.password()
 					)
 				);
 				
-				return ResponseEntity.ok(Map.of("mensaje", "Inicio de sesion exitoso"));
+				return ResponseEntity.ok(new LoginResponse("Inicio de sesion exitoso", loginRequest.usuario()));
 		} catch (Exception e) {
 			return ResponseEntity.status(401).body("Credenciales inválidas");
 		}

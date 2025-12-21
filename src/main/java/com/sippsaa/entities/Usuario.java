@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 
@@ -26,7 +28,7 @@ public class Usuario {
 	@Column(name = "usuario", nullable = false, length = 45, unique = true)
 	private String usuario;
 	
-	@Column(name = "password", nullable = false, length = 45)
+	@Column(name = "password", nullable = false, length = 255)
 	private String password;
 	
 	@Column(name = "tipo", nullable = false, length = 45)
@@ -39,7 +41,7 @@ public class Usuario {
 	private Integer direccion;
 
     @ManyToOne
-    @Column(name = "id_rol", nullable = true)
-    private Long idRol;
+    @JoinColumn(name = "id_rol", nullable = true)
+    private Rol idRol;
 	
 }

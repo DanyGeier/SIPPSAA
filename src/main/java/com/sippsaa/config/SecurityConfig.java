@@ -6,6 +6,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -16,10 +17,10 @@ import com.sippsaa.service.DetallesUsuarioService;
 @Configuration
 public class SecurityConfig {
 
-	private final DetallesUsuarioService detallesUsuarioService;
+	private final UserDetailsService userDetailsService;
 	
 	public SecurityConfig(DetallesUsuarioService detallesUsuarioService) {
-		this.detallesUsuarioService = detallesUsuarioService;
+		this.userDetailsService = detallesUsuarioService;
 	}
 	
 	@Bean
@@ -30,7 +31,7 @@ public class SecurityConfig {
 	@Bean
 	public DaoAuthenticationProvider authenticationProvider() {
 		DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-		authProvider.setUserDetailsService(detallesUsuarioService); //Usa DetalesUsuarioService
+		authProvider.setUserDetailsService(userDetailsService); //Usa DetalesUsuarioService
 		authProvider.setPasswordEncoder(passwordEncoder()); //Usa BCrypt
 		return authProvider;
 	}
