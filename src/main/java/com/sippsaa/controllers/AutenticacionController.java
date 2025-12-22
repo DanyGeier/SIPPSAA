@@ -13,13 +13,21 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sippsaa.dtos.LoginRequest;
 import com.sippsaa.dtos.LoginResponse;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/auth")
+@Tag(name = "Autentication controller", description = "Endpoints para el logeo usuarios.")
 public class AutenticacionController {
 	
 	@Autowired
 	private AuthenticationManager authenticationManager;
 	
+	@Operation(
+	        summary = "Logea en el sistema.",
+	        description = "Logea el usuario en el sistema. Requiere tener un usuario en el sistema."
+	        )
 	@PostMapping("/login")
 	public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
 		try {

@@ -15,13 +15,22 @@ import org.springframework.web.bind.annotation.RestController;
 import com.sippsaa.entities.Usuario;
 import com.sippsaa.service.UsuarioService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 @RestController
 @RequestMapping("/api/usuarios")
+@Tag(name = "ABM de Usuario", description = "Endpoints para administrar usuarios.")
 public class UsuarioController {
 	
 	@Autowired
 	private UsuarioService usuarioService;
 	
+	@Operation(
+	        summary = "Crear un nuevo usuario (Admin)",
+	        description = "Crea un nuevo usuario en el sistema. Requiere rol de Administrador."
+	        )
 	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping
 	public ResponseEntity<Usuario> crearUsuario(@RequestBody Usuario usuario){
@@ -33,6 +42,10 @@ public class UsuarioController {
 		}
 	}
 	
+	@Operation(
+	        summary = "Modifica un usuario",
+	        description = "Modifica un usuario en el sistema."
+	        )
 	@PutMapping("/{id}")
 	public ResponseEntity<Usuario> actualizarUsuario(@PathVariable Long id, @RequestBody Usuario usuarioDetalles){
 		try {
@@ -43,6 +56,10 @@ public class UsuarioController {
 		}
 	}
 	
+	@Operation(
+	        summary = "Elimina un usuario",
+	        description = "Elimina un usuario en el sistema (baja fisica)."
+	        )
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> eliminarUsuario(@PathVariable Long id){
 		try {
