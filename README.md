@@ -26,8 +26,8 @@
 
 ```
 INSERT INTO "sippsaa".rol (id_rol, nombre_rol) VALUES (1, 'ADMIN');
-INSERT INTO "sippsaa".usuario (id_usuario, nombre, apellido, usuario, password, tipo, departamento, direccion, id_rol) 
-VALUES (1, 'Franco', 'Romay', 'fromay', '$2a$10$mZu6vfvteMNyVmJ0XboI9OB9Ne1nsP9nOW85xpLAcaKhzgGjKoM0O', 'admin', 1, 1, 1);
+INSERT INTO "sippsaa".usuario (nombre, apellido, usuario, password, tipo, departamento, direccion, id_rol) 
+VALUES ('Franco', 'Romay', 'fromay', '$2a$10$mZu6vfvteMNyVmJ0XboI9OB9Ne1nsP9nOW85xpLAcaKhzgGjKoM0O', 'admin', 1, 1, 1);
 ```
 
 Notas:
