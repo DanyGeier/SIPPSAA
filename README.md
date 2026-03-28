@@ -25,8 +25,8 @@
 - Inserciones mínimas de ejemplo (usar hashed password):
 
 ```
-INSERT INTO "SIPPSAA".rol (id_rol, nombre_rol) VALUES (1, 'ADMIN');
-INSERT INTO "SIPPSAA".usuario (id_usuario, nombre, apellido, usuario, password, tipo, departamento, direccion, id_rol) 
+INSERT INTO "sippsaa".rol (id_rol, nombre_rol) VALUES (1, 'ADMIN');
+INSERT INTO "sippsaa".usuario (id_usuario, nombre, apellido, usuario, password, tipo, departamento, direccion, id_rol) 
 VALUES (1, 'Franco', 'Romay', 'fromay', '$2a$10$EjemploHashBcrypt...', 'admin', 1, 1, 1);
 ```
 
