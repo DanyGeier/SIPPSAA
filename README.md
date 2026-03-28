@@ -27,7 +27,7 @@
 ```
 INSERT INTO "sippsaa".rol (id_rol, nombre_rol) VALUES (1, 'ADMIN');
 INSERT INTO "sippsaa".usuario (id_usuario, nombre, apellido, usuario, password, tipo, departamento, direccion, id_rol) 
-VALUES (1, 'Franco', 'Romay', 'fromay', '$2a$10$EjemploHashBcrypt...', 'admin', 1, 1, 1);
+VALUES (1, 'Franco', 'Romay', 'fromay', '$2a$10$mZu6vfvteMNyVmJ0XboI9OB9Ne1nsP9nOW85xpLAcaKhzgGjKoM0O', 'admin', 1, 1, 1);
 ```
 
 Notas:
@@ -62,7 +62,7 @@ Ejemplo de login (curl):
 ```
 curl -X POST http://localhost:8080/api/auth/login \
  -H "Content-Type: application/json" \
- -d '{"usuario":"fromay","password":"contra123"}'
+ -d '{"usuario":"fromay","password":"admin"}'
 ```
 
 Ejemplo de petición para crear usuario (Postman body JSON):
@@ -72,7 +72,7 @@ Ejemplo de petición para crear usuario (Postman body JSON):
   "nombre": "Franco",
   "apellido": "Romay",
   "usuario": "fromay",
-  "password": "contra123",
+  "password": "admin",
   "tipo": "admin",
   "idRol": 1
 }
@@ -84,6 +84,6 @@ Ejemplo de petición para crear usuario (Postman body JSON):
   - http://localhost:8080/swagger-ui/index.html
 
 ## Pruebas con Postman
-1) Login: POST /api/auth/login con JSON { "usuario": "fromay", "password": "contra123" }
+1) Login: POST /api/auth/login con JSON { "usuario": "fromay", "password": "admin" }
 2) Probar ABM usuarios en /api/usuarios.
 
